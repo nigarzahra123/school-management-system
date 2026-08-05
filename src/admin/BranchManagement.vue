@@ -275,4 +275,77 @@ const deleteBranch = async (id) => {
 .delete-btn:hover {
   background-color: #c0392b;
 }
+
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+  .management {
+    padding: 16px;
+  }
+  
+  .management h2 {
+    font-size: 18px;
+  }
+  
+  .add-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    width: 100%;
+  }
+  
+  .form-box {
+    width: 90%;
+    padding: 20px;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+  
+  .form-group {
+    margin-bottom: 12px;
+  }
+  
+  .form-group label {
+    font-size: 12px;
+  }
+  
+  .form-group input {
+    padding: 10px;
+    font-size: 14px;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .save-btn,
+  .cancel-btn {
+    width: 100%;
+  }
+  
+  .edit-btn,
+  .delete-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .management {
+    padding: 12px;
+  }
+  
+  .management h2 {
+    font-size: 16px;
+  }
+  
+  .form-box {
+    width: 95%;
+    padding: 15px;
+  }
+  
+  .edit-btn,
+  .delete-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
 </style>

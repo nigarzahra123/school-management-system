@@ -59,4 +59,25 @@ const loadAttendance = async () => {
   color: #e74c3c;
   font-weight: bold;
 }
+
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+  .attendance {
+    padding: 16px;
+  }
+  
+  .attendance h2 {
+    font-size: 18px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .attendance {
+    padding: 12px;
+  }
+  
+  .attendance h2 {
+    font-size: 16px;
+  }
+}
 </style>

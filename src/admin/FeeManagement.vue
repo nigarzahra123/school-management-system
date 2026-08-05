@@ -231,4 +231,70 @@ const editFee = (fee) => {
 .edit-btn:hover {
   background-color: #2980b9;
 }
+
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+  .fee-management {
+    padding: 16px;
+  }
+  
+  .fee-management h2 {
+    font-size: 18px;
+  }
+  
+  .fee-management h3 {
+    font-size: 16px;
+  }
+  
+  .form-box {
+    width: 90%;
+    padding: 20px;
+    max-width: none;
+  }
+  
+  .form-group {
+    margin-bottom: 12px;
+  }
+  
+  .form-group label {
+    font-size: 12px;
+  }
+  
+  .form-group select,
+  .form-group input {
+    padding: 10px;
+    font-size: 14px;
+  }
+  
+  .submit-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    width: 100%;
+  }
+  
+  .edit-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .fee-management {
+    padding: 12px;
+  }
+  
+  .fee-management h2 {
+    font-size: 16px;
+  }
+  
+  .form-box {
+    width: 95%;
+    padding: 15px;
+  }
+  
+  .edit-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
 </style>

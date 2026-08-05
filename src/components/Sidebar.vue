@@ -9,6 +9,7 @@ const props = defineProps({
 const emit = defineEmits(['menu-click'])
 
 const currentPage = ref('Dashboard')
+const isMobileOpen = ref(false)
 
 const adminMenu = [
   'Dashboard', 'Student Management', 'Teacher Management', 'Staff Management', 'Admin Management',
@@ -46,11 +47,24 @@ const handleMenuClick = (item) => {
   }
   currentPage.value = item
   emit('menu-click', item)
+  // Close mobile sidebar after selecting an item
+  if (window.innerWidth <= 768) {
+    isMobileOpen.value = false
+  }
 }
+
+const toggleMobile = () => {
+  isMobileOpen.value = !isMobileOpen.value
+}
+
+// Expose toggle function to parent
+defineExpose({
+  toggleMobile
+})
 </script>
 
 <template>
-  <div class="sidebar">
+  <div class="sidebar" :class="{ 'mobile-open': isMobileOpen }">
     <h3>{{ role }} Menu</h3>
     <ul>
       <li v-for="item in getMenu()" :key="item" 
@@ -61,6 +75,8 @@ const handleMenuClick = (item) => {
       </li>
     </ul>
   </div>
+  <!-- Mobile overlay -->
+  <div v-if="isMobileOpen" class="sidebar-overlay" @click="toggleMobile"></div>
 </template>
 
 <style scoped>
@@ -148,5 +164,36 @@ const handleMenuClick = (item) => {
 .sidebar li.logout:hover {
   background-color: rgba(220, 38, 38, 0.18);
   color: #ffb4bb;
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+/* Mobile sidebar styles */
+@media screen and (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -200px;
+    top: 0;
+    z-index: 1000;
+    transition: left 0.3s ease;
+    height: 100vh;
+  }
+  
+  .sidebar.mobile-open {
+    left: 0;
+  }
+  
+  .sidebar-overlay {
+    display: block;
+  }
 }
 </style>

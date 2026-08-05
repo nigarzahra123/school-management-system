@@ -337,4 +337,70 @@ const saveMarks = async () => {
   color: #999;
   margin-top: 20px;
 }
+
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+  .marks {
+    padding: 16px;
+  }
+  
+  .marks h2 {
+    font-size: 18px;
+  }
+  
+  .filters {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .form-group {
+    min-width: 100%;
+  }
+  
+  .form-group label {
+    font-size: 12px;
+  }
+  
+  .form-group select {
+    padding: 10px;
+    font-size: 14px;
+  }
+  
+  .marks-list h3 {
+    font-size: 16px;
+  }
+  
+  .marks-list input {
+    width: 80px;
+    padding: 5px;
+    font-size: 13px;
+  }
+  
+  .save-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .marks {
+    padding: 12px;
+  }
+  
+  .marks h2 {
+    font-size: 16px;
+  }
+  
+  .marks-list input {
+    width: 70px;
+    padding: 4px;
+    font-size: 12px;
+  }
+  
+  .save-btn {
+    padding: 10px;
+    font-size: 12px;
+  }
+}
 </style>

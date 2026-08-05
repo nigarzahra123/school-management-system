@@ -159,4 +159,58 @@ tbody tr:last-child td {
   margin: 0;
   padding: 30px 20px;
 }
+
+/* Responsive table styles */
+@media screen and (max-width: 768px) {
+  .table-card {
+    overflow-x: auto;
+  }
+  
+  table {
+    min-width: 600px;
+  }
+  
+  thead th {
+    padding: 12px 14px;
+    font-size: 11px;
+  }
+  
+  tbody td {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  
+  .actions {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .student-cell {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  
+  .mini-avatar {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  table {
+    min-width: 500px;
+  }
+  
+  thead th {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+  
+  tbody td {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}
 </style>

@@ -19,6 +19,7 @@ import StatCard from '../components/StatCard.vue'
 
 const user = ref(null)
 const currentPage = ref('Dashboard')
+const sidebarRef = ref(null)
 
 const stats = ref({
   totalStudents: 0,
@@ -84,13 +85,19 @@ const handleMenuClick = (page) => {
   currentPage.value = page
   if (page === 'Dashboard') loadStats()
 }
+
+const toggleSidebar = () => {
+  if (sidebarRef.value) {
+    sidebarRef.value.toggleMobile()
+  }
+}
 </script>
 
 <template>
   <div class="layout">
-    <Navbar />
+    <Navbar @toggle-sidebar="toggleSidebar" />
     <div class="main-content">
-      <Sidebar :role="user?.role" @menu-click="handleMenuClick" />
+      <Sidebar ref="sidebarRef" :role="user?.role" @menu-click="handleMenuClick" />
       <div class="content">
         <div v-if="currentPage === 'Dashboard'">
           <h2>Admin Dashboard</h2>

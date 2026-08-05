@@ -118,4 +118,37 @@ const overallPercentage = computed(() =>
   border-radius: 20px;
   font-weight: 700;
 }
+
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+  .results {
+    padding: 16px;
+  }
+  
+  .results h2 {
+    font-size: 18px;
+  }
+  
+  .summary-box {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    font-size: 13px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .results {
+    padding: 12px;
+  }
+  
+  .results h2 {
+    font-size: 16px;
+  }
+  
+  .summary-box {
+    font-size: 12px;
+    padding: 10px;
+  }
+}
 </style>

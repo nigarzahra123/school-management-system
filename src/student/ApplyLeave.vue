@@ -186,4 +186,68 @@ const submitLeave = async () => {
   background: #f8d7da;
   color: #721c24;
 }
+
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+  .leave {
+    padding: 16px;
+  }
+  
+  .leave h2 {
+    font-size: 18px;
+  }
+  
+  .leave h3 {
+    font-size: 16px;
+  }
+  
+  .form-box {
+    max-width: 100%;
+    padding: 16px;
+  }
+  
+  .form-group {
+    margin-bottom: 12px;
+  }
+  
+  .form-group label {
+    font-size: 12px;
+  }
+  
+  .form-group input,
+  .form-group textarea {
+    padding: 10px;
+    font-size: 14px;
+  }
+  
+  .submit-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    width: 100%;
+  }
+  
+  .status-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .leave {
+    padding: 12px;
+  }
+  
+  .leave h2 {
+    font-size: 16px;
+  }
+  
+  .form-box {
+    padding: 12px;
+  }
+  
+  .submit-btn {
+    padding: 10px;
+    font-size: 12px;
+  }
+}
 </style>

@@ -77,4 +77,30 @@ const getStatusClass = (status) => {
   background: #f8d7da;
   color: #721c24;
 }
+
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+  .leave-view {
+    padding: 16px;
+  }
+  
+  .leave-view h2 {
+    font-size: 18px;
+  }
+  
+  .status-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .leave-view {
+    padding: 12px;
+  }
+  
+  .leave-view h2 {
+    font-size: 16px;
+  }
+}
 </style>

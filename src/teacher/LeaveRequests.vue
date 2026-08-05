@@ -139,4 +139,42 @@ const rejectLeave = async (id) => {
 .decided {
   color: #999;
 }
+
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+  .leave-requests {
+    padding: 16px;
+  }
+  
+  .leave-requests h2 {
+    font-size: 18px;
+  }
+  
+  .status-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+  }
+  
+  .approve-btn,
+  .reject-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .leave-requests {
+    padding: 12px;
+  }
+  
+  .leave-requests h2 {
+    font-size: 16px;
+  }
+  
+  .approve-btn,
+  .reject-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
 </style>

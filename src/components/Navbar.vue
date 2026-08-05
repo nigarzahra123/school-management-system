@@ -2,6 +2,7 @@
 import { ref, onMounted, computed } from 'vue'
 
 const user = ref(null)
+const emit = defineEmits(['toggle-sidebar'])
 
 onMounted(() => {
   user.value = JSON.parse(localStorage.getItem('user'))
@@ -25,6 +26,7 @@ const logout = () => {
 
 <template>
   <div class="navbar" v-if="user">
+    <button @click="emit('toggle-sidebar')" class="menu-toggle">☰</button>
     <div class="user-info">
       <div class="avatar">{{ initials }}</div>
       <div class="user-text">
@@ -46,6 +48,16 @@ const logout = () => {
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid var(--sidebar-hover);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px 8px;
 }
 
 .user-info {
@@ -106,5 +118,12 @@ const logout = () => {
 
 .logout-btn:active {
   transform: scale(0.96);
+}
+
+/* Mobile menu toggle */
+@media screen and (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
 }
 </style>

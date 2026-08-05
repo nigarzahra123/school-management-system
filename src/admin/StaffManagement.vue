@@ -209,7 +209,7 @@ const deleteStaff = async (id) => {
 
 .add-btn {
   padding: 10px 20px;
-  background-color: #3498db;
+  background-color: #68387ed2;
   color: white;
   border: none;
   border-radius: 4px;
@@ -218,7 +218,7 @@ const deleteStaff = async (id) => {
 }
 
 .add-btn:hover {
-  background-color: #2980b9;
+  background-color:#5e3d6e;
 }
 
 .form-overlay {
@@ -239,6 +239,8 @@ const deleteStaff = async (id) => {
   padding: 30px;
   border-radius: 8px;
   width: 400px;
+  max-height: 90vh;
+  overflow-y: auto;
 }
 
 .form-box h3 {
@@ -274,7 +276,7 @@ const deleteStaff = async (id) => {
 .save-btn {
   flex: 1;
   padding: 10px;
-  background-color: #3498db;
+  background-color: #68387ed2;
   color: white;
   border: none;
   border-radius: 4px;
@@ -282,7 +284,7 @@ const deleteStaff = async (id) => {
 }
 
 .save-btn:hover {
-  background-color: #2980b9;
+  background-color:#5e3d6e;
 }
 
 .cancel-btn {
@@ -331,158 +333,77 @@ const deleteStaff = async (id) => {
   color: #999;
   margin-top: 20px;
 }
-</style>
 
-<style scoped>
-.user-management {
-  padding: 20px;
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+  .user-management {
+    padding: 16px;
+  }
+  
+  .user-management h2 {
+    font-size: 18px;
+  }
+  
+  .add-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    width: 100%;
+  }
+  
+  .form-box {
+    width: 90%;
+    padding: 20px;
+    max-height: 85vh;
+  }
+  
+  .form-group {
+    margin-bottom: 12px;
+  }
+  
+  .form-group label {
+    font-size: 12px;
+  }
+  
+  .form-group input,
+  .form-group select {
+    padding: 10px;
+    font-size: 14px;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .save-btn,
+  .cancel-btn {
+    width: 100%;
+  }
+  
+  .edit-btn,
+  .delete-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
 }
 
-.user-management h2 {
-  margin-bottom: 20px;
-  color: #333;
-}
-
-.add-btn {
-  padding: 10px 20px;
- background-color: #68387ed2;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  margin-bottom: 20px;
-}
-
-.add-btn:hover {
-  background-color:#5e3d6e;
-}
-
-.form-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0,0,0,0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-}
-
-.form-box {
-  background: white;
-  padding: 30px;
-  border-radius: 8px;
-  width: 400px;
-}
-
-.form-box h3 {
-  margin-bottom: 20px;
-  color: #333;
-}
-
-.form-group {
-  margin-bottom: 15px;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 5px;
-  color: #555;
-}
-
-.form-group input,
-.form-group select {
-  width: 100%;
-  padding: 8px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  box-sizing: border-box;
-}
-
-.form-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.save-btn {
-  flex: 1;
-  padding: 10px;
- background-color: #68387ed2;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.save-btn:hover {
-  background-color:#5e3d6e;
-}
-
-.cancel-btn {
-  flex: 1;
-  padding: 10px;
-  background-color: #95a5a6;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.cancel-btn:hover {
-  background-color: #7f8c8d;
-}
-
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 20px;
-}
-
-.data-table th,
-.data-table td {
-  padding: 12px;
-  text-align: left;
-  border-bottom: 1px solid #ddd;
-}
-
-.data-table th {
-  background-color: #f5f5f5;
-  font-weight: bold;
-}
-
-.edit-btn {
-  padding: 6px 12px;
-  background-color: #f39c12;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  margin-right: 5px;
-}
-
-.edit-btn:hover {
-  background-color: #e67e22;
-}
-
-.delete-btn {
-  padding: 6px 12px;
-  background-color: #e74c3c;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.delete-btn:hover {
-  background-color: #c0392b;
-}
-
-.no-data {
-  text-align: center;
-  color: #999;
-  margin-top: 20px;
+@media screen and (max-width: 480px) {
+  .user-management {
+    padding: 12px;
+  }
+  
+  .user-management h2 {
+    font-size: 16px;
+  }
+  
+  .form-box {
+    width: 95%;
+    padding: 15px;
+  }
+  
+  .edit-btn,
+  .delete-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
 }
 </style>

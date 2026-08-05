@@ -223,4 +223,59 @@ const getSectionName = (sectionId) => {
   color: #999;
   margin-top: 20px;
 }
+
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+  .attendance {
+    padding: 16px;
+  }
+  
+  .attendance h2 {
+    font-size: 18px;
+  }
+  
+  .filters {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .form-group {
+    min-width: 100%;
+  }
+  
+  .form-group label {
+    font-size: 12px;
+  }
+  
+  .form-group select,
+  .form-group input {
+    padding: 10px;
+    font-size: 14px;
+  }
+  
+  .attendance-list h3 {
+    font-size: 16px;
+  }
+  
+  .save-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .attendance {
+    padding: 12px;
+  }
+  
+  .attendance h2 {
+    font-size: 16px;
+  }
+  
+  .save-btn {
+    padding: 10px;
+    font-size: 12px;
+  }
+}
 </style>

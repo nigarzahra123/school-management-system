@@ -104,4 +104,25 @@ const getTeacherName = (teacherId) => {
   margin-bottom: 20px;
   color: #333;
 }
+
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+  .timetable {
+    padding: 16px;
+  }
+  
+  .timetable h2 {
+    font-size: 18px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .timetable {
+    padding: 12px;
+  }
+  
+  .timetable h2 {
+    font-size: 16px;
+  }
+}
 </style>

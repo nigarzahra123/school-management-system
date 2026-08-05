@@ -132,3 +132,366 @@ a,
   font-weight: 700;
   flex-shrink: 0;
 }
+
+/* Mobile Responsive (320px–480px) */
+@media screen and (max-width: 480px) {
+  /* Navbar adjustments */
+  .navbar {
+    padding: 8px 12px;
+  }
+  
+  .navbar .user-info {
+    gap: 8px;
+  }
+  
+  .navbar .avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+  
+  .navbar .user-name {
+    font-size: 12px;
+  }
+  
+  .navbar .role-badge {
+    font-size: 10px;
+  }
+  
+  .navbar .logout-btn {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+  
+  /* Sidebar becomes overlay on mobile */
+  .sidebar {
+    position: fixed;
+    left: -200px;
+    top: 0;
+    z-index: 1000;
+    transition: left 0.3s ease;
+    height: 100vh;
+  }
+  
+  .sidebar.mobile-open {
+    left: 0;
+  }
+  
+  /* Main content adjusts */
+  .main-content {
+    flex-direction: column;
+  }
+  
+  .content {
+    padding: 12px;
+  }
+  
+  .content h2 {
+    font-size: 18px;
+  }
+  
+  .content p {
+    font-size: 12px;
+  }
+  
+  /* Stat cards stack */
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .stat-card {
+    padding: 15px;
+  }
+  
+  .stat-card h3 {
+    font-size: 12px;
+  }
+  
+  .stat-number {
+    font-size: 24px;
+  }
+  
+  /* Table horizontal scroll */
+  .table-card {
+    overflow-x: auto;
+  }
+  
+  table {
+    min-width: 500px;
+  }
+  
+  thead th {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+  
+  tbody td {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  
+  /* Form adjustments */
+  .form-box {
+    width: 90%;
+    padding: 20px;
+    max-height: 85vh;
+  }
+  
+  .form-group {
+    margin-bottom: 12px;
+  }
+  
+  .form-group label {
+    font-size: 12px;
+  }
+  
+  .form-group input,
+  .form-group select {
+    padding: 10px;
+    font-size: 14px;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .save-btn,
+  .cancel-btn {
+    width: 100%;
+  }
+  
+  /* Buttons */
+  .add-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    width: 100%;
+  }
+  
+  .edit-btn,
+  .delete-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  
+  /* Chips and pills */
+  .chip,
+  .id-pill {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+  
+  /* Student cell */
+  .student-cell {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  
+  .mini-avatar {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+  }
+  
+  /* Login page */
+  .login-box {
+    width: 90%;
+    padding: 25px 20px;
+  }
+  
+  .crest {
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+  }
+  
+  .form-group input {
+    padding: 14px 12px 6px;
+    font-size: 14px;
+  }
+  
+  .form-group label {
+    font-size: 12px;
+    top: 14px;
+  }
+  
+  .form-group input:focus + label,
+  .form-group input:not(:placeholder-shown) + label {
+    top: 6px;
+    transform: scale(0.75);
+  }
+  
+  .toggle-pass {
+    font-size: 11px;
+    top: 12px;
+  }
+  
+  .login-btn {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+
+/* Tablet Responsive (481px–768px) */
+@media screen and (min-width: 481px) and (max-width: 768px) {
+  /* Navbar adjustments */
+  .navbar {
+    padding: 9px 16px;
+  }
+  
+  .navbar .avatar {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .navbar .user-name {
+    font-size: 13px;
+  }
+  
+  .navbar .role-badge {
+    font-size: 11px;
+  }
+  
+  /* Sidebar narrower on tablet */
+  .sidebar {
+    width: 160px;
+    padding: 16px 10px;
+  }
+  
+  .sidebar h3 {
+    font-size: 14px;
+  }
+  
+  .sidebar li {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  
+  /* Main content */
+  .content {
+    padding: 16px;
+  }
+  
+  .content h2 {
+    font-size: 20px;
+  }
+  
+  /* Stat cards */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  
+  .stat-card {
+    padding: 18px;
+  }
+  
+  .stat-number {
+    font-size: 28px;
+  }
+  
+  /* Table horizontal scroll */
+  .table-card {
+    overflow-x: auto;
+  }
+  
+  table {
+    min-width: 600px;
+  }
+  
+  thead th {
+    padding: 12px 16px;
+    font-size: 11px;
+  }
+  
+  tbody td {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+  
+  /* Form adjustments */
+  .form-box {
+    width: 85%;
+    padding: 25px;
+  }
+  
+  .form-actions {
+    gap: 8px;
+  }
+  
+  /* Buttons */
+  .add-btn {
+    padding: 9px 18px;
+  }
+  
+  .edit-btn,
+  .delete-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  
+  /* Login page */
+  .login-box {
+    width: 320px;
+    padding: 32px 28px;
+  }
+  
+  .crest {
+    width: 52px;
+    height: 52px;
+    font-size: 18px;
+  }
+}
+
+/* Small Laptop Responsive (769px–1024px) */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  /* Sidebar slightly narrower */
+  .sidebar {
+    width: 180px;
+    padding: 18px 11px;
+  }
+  
+  .sidebar li {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  
+  /* Main content */
+  .content {
+    padding: 18px;
+  }
+  
+  .content h2 {
+    font-size: 22px;
+  }
+  
+  /* Stat cards */
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+  }
+  
+  .stat-number {
+    font-size: 30px;
+  }
+  
+  /* Table adjustments */
+  thead th {
+    padding: 14px 18px;
+  }
+  
+  tbody td {
+    padding: 13px 18px;
+  }
+  
+  /* Form adjustments */
+  .form-box {
+    width: 420px;
+  }
+  
+  /* Login page */
+  .login-box {
+    width: 350px;
+  }
+}

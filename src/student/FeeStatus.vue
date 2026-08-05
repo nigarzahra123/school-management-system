@@ -91,4 +91,39 @@ const getStatusClass = (status) => {
   color: #999;
   margin-top: 20px;
 }
+
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+  .fee-status {
+    padding: 16px;
+  }
+  
+  .fee-status h2 {
+    font-size: 18px;
+  }
+  
+  .fee-card {
+    max-width: 100%;
+    padding: 16px;
+  }
+  
+  .status-badge {
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .fee-status {
+    padding: 12px;
+  }
+  
+  .fee-status h2 {
+    font-size: 16px;
+  }
+  
+  .fee-card {
+    padding: 12px;
+  }
+}
 </style>

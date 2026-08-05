@@ -377,4 +377,89 @@ const deleteResult = async (id) => {
 .delete-btn:hover {
   background-color: #c0392b;
 }
+
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+  .results {
+    padding: 16px;
+  }
+  
+  .results h2 {
+    font-size: 18px;
+  }
+  
+  .sub-text {
+    font-size: 12px;
+  }
+  
+  .filters {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .form-group {
+    min-width: 100%;
+  }
+  
+  .form-group label {
+    font-size: 12px;
+  }
+  
+  .form-group select {
+    padding: 10px;
+    font-size: 14px;
+  }
+  
+  .report-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    width: 100%;
+  }
+  
+  .report-section {
+    padding: 12px;
+  }
+  
+  .report-section h3 {
+    font-size: 16px;
+  }
+  
+  .student-report h4 {
+    font-size: 14px;
+  }
+  
+  .all-results h3 {
+    font-size: 16px;
+  }
+  
+  .data-table th,
+  .data-table td {
+    padding: 10px;
+    font-size: 12px;
+  }
+  
+  .delete-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .results {
+    padding: 12px;
+  }
+  
+  .results h2 {
+    font-size: 16px;
+  }
+  
+  .report-section {
+    padding: 10px;
+  }
+  
+  .delete-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
 </style>

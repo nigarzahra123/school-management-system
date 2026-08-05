@@ -152,4 +152,40 @@ const requestBook = async (bookId) => {
   background-color: #ccc;
   cursor: not-allowed;
 }
+
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+  .library {
+    padding: 16px;
+  }
+  
+  .library h2 {
+    font-size: 18px;
+  }
+  
+  .status-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+  }
+  
+  .request-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .library {
+    padding: 12px;
+  }
+  
+  .library h2 {
+    font-size: 16px;
+  }
+  
+  .request-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
 </style>

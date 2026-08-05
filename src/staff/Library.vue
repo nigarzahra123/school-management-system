@@ -371,4 +371,84 @@ const rejectRequest = async (id) => {
 .reject-btn:hover {
   background-color: #c0392b;
 }
+
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+  .library {
+    padding: 16px;
+  }
+  
+  .library h2 {
+    font-size: 18px;
+  }
+  
+  .library h3 {
+    font-size: 16px;
+  }
+  
+  .form-box {
+    max-width: 100%;
+    padding: 16px;
+  }
+  
+  .form-group {
+    margin-bottom: 12px;
+  }
+  
+  .form-group label {
+    font-size: 12px;
+  }
+  
+  .form-group input {
+    padding: 10px;
+    font-size: 14px;
+  }
+  
+  .submit-btn,
+  .cancel-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  
+  .status-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+  }
+  
+  .edit-btn,
+  .delete-btn,
+  .approve-btn,
+  .reject-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .library {
+    padding: 12px;
+  }
+  
+  .library h2 {
+    font-size: 16px;
+  }
+  
+  .form-box {
+    padding: 12px;
+  }
+  
+  .submit-btn,
+  .cancel-btn {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  
+  .edit-btn,
+  .delete-btn,
+  .approve-btn,
+  .reject-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
 </style>
