@@ -1,0 +1,80 @@
+<script setup>
+import { ref, onMounted } from 'vue'
+import DataTable from '../components/DataTable.vue'
+
+const leaveColumns = [
+  { key: 'applicantName', label: 'Applicant' },
+  { key: 'applicantRole', label: 'Role' },
+  { key: 'reason', label: 'Reason' },
+  { key: 'fromDate', label: 'From' },
+  { key: 'toDate', label: 'To' },
+  { key: 'appliedDate', label: 'Applied On' },
+  { key: 'status', label: 'Status' }
+]
+
+const leaves = ref([])
+
+onMounted(() => {
+  loadLeaves()
+})
+
+const loadLeaves = async () => {
+  try {
+    const response = await fetch('http://localhost:5000/api/leaves')
+    leaves.value = await response.json()
+  } catch (err) {
+    console.log('Could not fetch leaves:', err)
+  }
+}
+
+const getStatusClass = (status) => {
+  if (status.includes('Approved')) return 'approved'
+  if (status.includes('Rejected')) return 'rejected'
+  return 'pending'
+}
+</script>
+
+<template>
+  <div class="leave-view">
+    <h2>Leave Overview</h2>
+
+    <DataTable :columns="leaveColumns" :rows="leaves" row-key="_id" empty-text="No leave applications found">
+      <template #status="{ row }">
+        <span class="status-badge" :class="getStatusClass(row.status)">{{ row.status }}</span>
+      </template>
+    </DataTable>
+  </div>
+</template>
+
+<style scoped>
+.leave-view {
+  padding: 20px;
+}
+
+.leave-view h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-badge.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-badge.approved {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-badge.rejected {
+  background: #f8d7da;
+  color: #721c24;
+}
+</style>
