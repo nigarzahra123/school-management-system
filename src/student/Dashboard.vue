@@ -27,7 +27,7 @@ const loadDashboardInfo = async () => {
   if (!user.value) return
 
   try {
-    const classesResponse = await fetch('http://localhost:5000/api/classes')
+    const classesResponse = await fetch('https://school-management-backend-tfo9.onrender.com/api/classes')
     const classes = await classesResponse.json()
     const foundClass = classes.find(c => c.id === user.value.classId)
     className.value = foundClass ? foundClass.name : '—'
@@ -36,7 +36,7 @@ const loadDashboardInfo = async () => {
   }
 
   try {
-    const sectionsResponse = await fetch('http://localhost:5000/api/sections')
+    const sectionsResponse = await fetch('https://school-management-backend-tfo9.onrender.com/api/sections')
     const sections = await sectionsResponse.json()
     const foundSection = sections.find(s => s.id === user.value.sectionId)
     sectionName.value = foundSection ? foundSection.name : '—'
@@ -45,7 +45,7 @@ const loadDashboardInfo = async () => {
   }
 
   try {
-    const feesResponse = await fetch('http://localhost:5000/api/fees')
+    const feesResponse = await fetch('https://school-management-backend-tfo9.onrender.com/api/fees')
     const fees = await feesResponse.json()
     const foundFee = fees.find(f => f.studentId === Number(user.value.id))
     feeStatus.value = foundFee ? foundFee.status : 'No Record'

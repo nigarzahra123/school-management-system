@@ -44,7 +44,7 @@ onMounted(() => {
 
 const loadTimetables = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/timetables')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/timetables')
     timetables.value = await response.json()
   } catch (err) {
     console.log('Could not fetch timetables:', err)
@@ -53,7 +53,7 @@ const loadTimetables = async () => {
 
 const loadClasses = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/classes')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/classes')
     classes.value = await response.json()
   } catch (err) {
     console.log('Could not fetch classes:', err)
@@ -62,7 +62,7 @@ const loadClasses = async () => {
 
 const loadSections = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/sections')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/sections')
     sections.value = await response.json()
   } catch (err) {
     console.log('Could not fetch sections:', err)
@@ -71,7 +71,7 @@ const loadSections = async () => {
 
 const loadSubjects = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/subjects')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/subjects')
     subjects.value = await response.json()
   } catch (err) {
     console.log('Could not fetch subjects:', err)
@@ -80,7 +80,7 @@ const loadSubjects = async () => {
 
 const loadTeachers = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/users')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/users')
     const users = await response.json()
     teachers.value = users.filter(u => u.role === 'Teacher')
   } catch (err) {
@@ -134,7 +134,7 @@ const addEntry = async () => {
   }
 
   try {
-    const response = await fetch('http://localhost:5000/api/timetables', {
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/timetables', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -174,7 +174,7 @@ const updateEntry = async () => {
   }
 
   try {
-    const response = await fetch(`http://localhost:5000/api/timetables/${editingEntry.value._id}`, {
+    const response = await fetch(`https://school-management-backend-tfo9.onrender.com/api/timetables/${editingEntry.value._id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -206,7 +206,7 @@ const deleteEntry = async (id) => {
   if (!confirm('Are you sure you want to delete this timetable entry?')) return
 
   try {
-    await fetch(`http://localhost:5000/api/timetables/${id}`, {
+    await fetch(`https://school-management-backend-tfo9.onrender.com/api/timetables/${id}`, {
       method: 'DELETE'
     })
     loadTimetables()

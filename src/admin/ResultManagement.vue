@@ -33,7 +33,7 @@ onMounted(() => {
 
 const loadClasses = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/classes')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/classes')
     classes.value = await response.json()
   } catch (err) {
     console.log('Could not fetch classes:', err)
@@ -42,7 +42,7 @@ const loadClasses = async () => {
 
 const loadSections = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/sections')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/sections')
     sections.value = await response.json()
   } catch (err) {
     console.log('Could not fetch sections:', err)
@@ -51,7 +51,7 @@ const loadSections = async () => {
 
 const loadSubjects = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/subjects')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/subjects')
     subjects.value = await response.json()
   } catch (err) {
     console.log('Could not fetch subjects:', err)
@@ -60,7 +60,7 @@ const loadSubjects = async () => {
 
 const loadStudents = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/users')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/users')
     const users = await response.json()
     students.value = users.filter(u => u.role === 'Student')
   } catch (err) {
@@ -70,7 +70,7 @@ const loadStudents = async () => {
 
 const loadResults = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/results')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/results')
     results.value = await response.json()
   } catch (err) {
     console.log('Could not fetch results:', err)
@@ -152,7 +152,7 @@ const deleteResult = async (id) => {
   if (!confirm('Delete this result? The teacher will need to re-enter it if this was a mistake.')) return
 
   try {
-    await fetch(`http://localhost:5000/api/results/${id}`, {
+    await fetch(`https://school-management-backend-tfo9.onrender.com/api/results/${id}`, {
       method: 'DELETE'
     })
     loadResults()

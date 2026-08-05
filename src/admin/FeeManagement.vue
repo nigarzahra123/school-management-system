@@ -23,7 +23,7 @@ onMounted(() => {
 
 const loadStudents = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/users')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/users')
     const users = await response.json()
     students.value = users.filter(u => u.role === 'Student')
   } catch (err) {
@@ -33,7 +33,7 @@ const loadStudents = async () => {
 
 const loadFees = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/fees')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/fees')
     fees.value = await response.json()
   } catch (err) {
     console.log('Could not fetch fees:', err)
@@ -69,13 +69,13 @@ const saveFee = async () => {
 
   try {
     if (existingFee) {
-      await fetch(`http://localhost:5000/api/fees/${existingFee._id}`, {
+      await fetch(`https://school-management-backend-tfo9.onrender.com/api/fees/${existingFee._id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(feeData)
       })
     } else {
-      await fetch('http://localhost:5000/api/fees', {
+      await fetch('https://school-management-backend-tfo9.onrender.com/api/fees', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(feeData)

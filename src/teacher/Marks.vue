@@ -26,7 +26,7 @@ onMounted(() => {
 
 const loadClasses = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/classes')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/classes')
     classes.value = await response.json()
   } catch (err) {
     console.log('Could not fetch classes:', err)
@@ -35,7 +35,7 @@ const loadClasses = async () => {
 
 const loadSections = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/sections')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/sections')
     sections.value = await response.json()
   } catch (err) {
     console.log('Could not fetch sections:', err)
@@ -48,7 +48,7 @@ const loadSubjects = async () => {
     return
   }
   try {
-    const response = await fetch('http://localhost:5000/api/subjects')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/subjects')
     const allSubjects = await response.json()
     subjects.value = allSubjects.filter(s => s.classId === Number(selectedClass.value))
   } catch (err) {
@@ -63,7 +63,7 @@ const loadStudents = async () => {
   }
 
   try {
-    const response = await fetch('http://localhost:5000/api/users')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/users')
     const users = await response.json()
     students.value = users.filter(u =>
       u.role === 'Student' &&
@@ -83,7 +83,7 @@ const loadExistingMarks = async () => {
   if (!selectedSubject.value) return
 
   try {
-    const response = await fetch('http://localhost:5000/api/results')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/results')
     const allResults = await response.json()
 
     students.value.forEach(student => {
@@ -179,13 +179,13 @@ const saveMarks = async () => {
       const existingId = existingResultIds.value[student.id]
 
       if (existingId) {
-        await fetch(`http://localhost:5000/api/results/${existingId}`, {
+        await fetch(`https://school-management-backend-tfo9.onrender.com/api/results/${existingId}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(record)
         })
       } else {
-        await fetch('http://localhost:5000/api/results', {
+        await fetch('https://school-management-backend-tfo9.onrender.com/api/results', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(record)

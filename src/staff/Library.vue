@@ -35,7 +35,7 @@ onMounted(() => {
 
 const loadBooks = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/books')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/books')
     books.value = await response.json()
   } catch (err) {
     console.log('Could not fetch books:', err)
@@ -44,7 +44,7 @@ const loadBooks = async () => {
 
 const loadRequests = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/bookRequests')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/bookRequests')
     const all = await response.json()
     requests.value = all.filter(r => r.status === 'Pending')
   } catch (err) {
@@ -54,7 +54,7 @@ const loadRequests = async () => {
 
 const loadStudents = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/users')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/users')
     students.value = await response.json()
   } catch (err) {
     console.log('Could not fetch students:', err)
@@ -90,7 +90,7 @@ const saveBook = async () => {
       const book = books.value.find(b => b.id === editingId.value)
       const diff = Number(quantity.value) - book.quantity
 
-      await fetch(`http://localhost:5000/api/books/${book._id}`, {
+      await fetch(`https://school-management-backend-tfo9.onrender.com/api/books/${book._id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -102,7 +102,7 @@ const saveBook = async () => {
         })
       })
     } else {
-      await fetch('http://localhost:5000/api/books', {
+      await fetch('https://school-management-backend-tfo9.onrender.com/api/books', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -133,7 +133,7 @@ const editBook = (book) => {
 const deleteBook = async (book) => {
   if (!confirm('Delete this book?')) return
   try {
-    await fetch(`http://localhost:5000/api/books/${book._id}`, {
+    await fetch(`https://school-management-backend-tfo9.onrender.com/api/books/${book._id}`, {
       method: 'DELETE'
     })
     loadBooks()
@@ -151,13 +151,13 @@ const acceptRequest = async (request) => {
   }
 
   try {
-    await fetch(`http://localhost:5000/api/books/${book._id}`, {
+    await fetch(`https://school-management-backend-tfo9.onrender.com/api/books/${book._id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ available: book.available - 1 })
     })
 
-    await fetch(`http://localhost:5000/api/bookRequests/${request._id}`, {
+    await fetch(`https://school-management-backend-tfo9.onrender.com/api/bookRequests/${request._id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status: 'Approved' })
@@ -172,7 +172,7 @@ const acceptRequest = async (request) => {
 
 const rejectRequest = async (id) => {
   try {
-    await fetch(`http://localhost:5000/api/bookRequests/${id}`, {
+    await fetch(`https://school-management-backend-tfo9.onrender.com/api/bookRequests/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status: 'Rejected' })

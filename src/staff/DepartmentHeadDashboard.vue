@@ -20,7 +20,7 @@ onMounted(() => {
 
 const loadDashboardInfo = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/leaves')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/leaves')
     const leaves = await response.json()
     pendingCount.value = leaves.filter(l => l.status === 'Pending').length
     approvedCount.value = leaves.filter(l => l.status.includes('Approved')).length

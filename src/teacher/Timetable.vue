@@ -26,7 +26,7 @@ onMounted(() => {
 
 const loadSubjects = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/subjects')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/subjects')
     subjects.value = await response.json()
   } catch (err) {
     console.log('Could not fetch subjects:', err)
@@ -35,7 +35,7 @@ const loadSubjects = async () => {
 
 const loadClasses = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/classes')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/classes')
     classes.value = await response.json()
   } catch (err) {
     console.log('Could not fetch classes:', err)
@@ -44,7 +44,7 @@ const loadClasses = async () => {
 
 const loadSections = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/sections')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/sections')
     sections.value = await response.json()
   } catch (err) {
     console.log('Could not fetch sections:', err)
@@ -54,7 +54,7 @@ const loadSections = async () => {
 const loadTimetable = async () => {
   if (!user.value) return
   try {
-    const response = await fetch('http://localhost:5000/api/timetables')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/timetables')
     const all = await response.json()
     entries.value = all.filter(t =>
       t.type === 'teacher' && t.teacherId === Number(user.value.id)

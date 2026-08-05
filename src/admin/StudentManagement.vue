@@ -33,7 +33,7 @@ onMounted(() => {
 
 const loadStudents = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/users')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/users')
     const users = await response.json()
     students.value = users.filter(u => u.role === 'Student')
   } catch (err) {
@@ -43,7 +43,7 @@ const loadStudents = async () => {
 
 const loadClasses = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/classes')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/classes')
     classes.value = await response.json()
   } catch (err) {
     console.log('Could not fetch classes:', err)
@@ -52,7 +52,7 @@ const loadClasses = async () => {
 
 const loadSections = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/sections')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/sections')
     sections.value = await response.json()
   } catch (err) {
     console.log('Could not fetch sections:', err)
@@ -66,7 +66,7 @@ const addStudent = async () => {
   }
 
   try {
-    const response = await fetch('http://localhost:5000/api/users', {
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/users', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -105,7 +105,7 @@ const updateStudent = async () => {
   }
 
   try {
-    const response = await fetch(`http://localhost:5000/api/users/${editingStudent.value._id}`, {
+    const response = await fetch(`https://school-management-backend-tfo9.onrender.com/api/users/${editingStudent.value._id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -135,7 +135,7 @@ const deleteStudent = async (id) => {
   if (!confirm('Are you sure you want to delete this student?')) return
 
   try {
-    await fetch(`http://localhost:5000/api/users/${id}`, {
+    await fetch(`https://school-management-backend-tfo9.onrender.com/api/users/${id}`, {
       method: 'DELETE'
     })
     loadStudents()

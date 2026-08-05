@@ -26,7 +26,7 @@ onMounted(() => {
 
 const loadSubjects = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/subjects')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/subjects')
     subjects.value = await response.json()
   } catch (err) {
     console.log('Could not fetch subjects:', err)
@@ -35,7 +35,7 @@ const loadSubjects = async () => {
 
 const loadClasses = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/classes')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/classes')
     classes.value = await response.json()
   } catch (err) {
     console.log('Could not fetch classes:', err)
@@ -54,7 +54,7 @@ const addSubject = async () => {
   }
 
   try {
-    const response = await fetch('http://localhost:5000/api/subjects', {
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/subjects', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -89,7 +89,7 @@ const updateSubject = async () => {
   }
 
   try {
-    const response = await fetch(`http://localhost:5000/api/subjects/${editingSubject.value._id}`, {
+    const response = await fetch(`https://school-management-backend-tfo9.onrender.com/api/subjects/${editingSubject.value._id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -116,7 +116,7 @@ const deleteSubject = async (id) => {
   if (!confirm('Are you sure you want to delete this subject?')) return
 
   try {
-    await fetch(`http://localhost:5000/api/subjects/${id}`, {
+    await fetch(`https://school-management-backend-tfo9.onrender.com/api/subjects/${id}`, {
       method: 'DELETE'
     })
     loadSubjects()

@@ -26,7 +26,7 @@ const loadCurrentStudent = async () => {
   if (!loggedInUser) return
 
   try {
-    const response = await fetch('http://localhost:5000/api/users')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/users')
     const users = await response.json()
     currentStudent.value = users.find(u => u.id === loggedInUser.id)
   } catch (err) {
@@ -36,7 +36,7 @@ const loadCurrentStudent = async () => {
 
 const loadSubjects = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/subjects')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/subjects')
     subjects.value = await response.json()
   } catch (err) {
     console.log('Could not fetch subjects:', err)
@@ -45,7 +45,7 @@ const loadSubjects = async () => {
 
 const loadTeachers = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/users')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/users')
     const users = await response.json()
     teachers.value = users.filter(u => u.role === 'Teacher')
   } catch (err) {
@@ -57,7 +57,7 @@ const loadTimetable = async () => {
   if (!currentStudent.value) return
 
   try {
-    const response = await fetch('http://localhost:5000/api/timetables')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/timetables')
     const all = await response.json()
     entries.value = all.filter(t =>
       t.type === 'student' &&

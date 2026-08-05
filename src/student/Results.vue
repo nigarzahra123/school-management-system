@@ -22,7 +22,7 @@ onMounted(() => {
 
 const loadSubjects = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/subjects')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/subjects')
     subjects.value = await response.json()
   } catch (err) {
     console.log('Could not fetch subjects:', err)
@@ -32,7 +32,7 @@ const loadSubjects = async () => {
 const loadResults = async () => {
   if (!user.value) return
   try {
-    const response = await fetch('http://localhost:5000/api/results')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/results')
     const allResults = await response.json()
     results.value = allResults.filter(r => r.studentId === user.value.id)
   } catch (err) {

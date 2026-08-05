@@ -22,7 +22,7 @@ onMounted(() => {
 
 const loadClasses = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/classes')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/classes')
     classes.value = await response.json()
   } catch (err) {
     console.log('Could not fetch classes:', err)
@@ -36,7 +36,7 @@ const addClass = async () => {
   }
 
   try {
-    const response = await fetch('http://localhost:5000/api/classes', {
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/classes', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: newClass.value.name })
@@ -68,7 +68,7 @@ const updateClass = async () => {
   }
 
   try {
-    const response = await fetch(`http://localhost:5000/api/classes/${editingClass.value._id}`, {
+    const response = await fetch(`https://school-management-backend-tfo9.onrender.com/api/classes/${editingClass.value._id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: editingClass.value.name })
@@ -92,7 +92,7 @@ const deleteClass = async (id) => {
   if (!confirm('Are you sure you want to delete this class?')) return
 
   try {
-    await fetch(`http://localhost:5000/api/classes/${id}`, {
+    await fetch(`https://school-management-backend-tfo9.onrender.com/api/classes/${id}`, {
       method: 'DELETE'
     })
     loadClasses()

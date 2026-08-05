@@ -19,11 +19,11 @@ onMounted(() => {
 
 const loadDashboardInfo = async () => {
   try {
-    const booksResponse = await fetch('http://localhost:5000/api/books')
+    const booksResponse = await fetch('https://school-management-backend-tfo9.onrender.com/api/books')
     const books = await booksResponse.json()
     totalBooks.value = books.length
 
-    const requestsResponse = await fetch('http://localhost:5000/api/bookRequests')
+    const requestsResponse = await fetch('https://school-management-backend-tfo9.onrender.com/api/bookRequests')
     const requests = await requestsResponse.json()
     pendingRequests.value = requests.filter(r => r.status === 'Pending').length
   } catch (err) {

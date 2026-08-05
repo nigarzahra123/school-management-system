@@ -22,7 +22,7 @@ onMounted(() => {
 
 const loadDashboardInfo = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/leaves')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/leaves')
     const leaves = await response.json()
     pendingLeaveRequests.value = leaves.filter(l => l.applicantRole === 'Student' && l.status === 'Pending').length
   } catch (err) {

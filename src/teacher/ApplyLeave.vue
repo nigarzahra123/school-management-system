@@ -25,7 +25,7 @@ onMounted(() => {
 const loadMyLeaves = async () => {
   if (!user.value) return
   try {
-    const response = await fetch('http://localhost:5000/api/leaves')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/leaves')
     const allLeaves = await response.json()
     myLeaves.value = allLeaves.filter(l => l.applicantId === Number(user.value.id))
   } catch (err) {
@@ -57,7 +57,7 @@ const submitLeave = async () => {
   }
 
   try {
-    const response = await fetch('http://localhost:5000/api/leaves', {
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/leaves', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(leave)

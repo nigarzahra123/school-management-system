@@ -37,7 +37,7 @@ onMounted(() => {
 
 const loadStats = async () => {
   try {
-    const usersResponse = await fetch('http://localhost:5000/api/users')
+    const usersResponse = await fetch('https://school-management-backend-tfo9.onrender.com/api/users')
     const users = await usersResponse.json()
 
     stats.value.totalStudents = users.filter(u => u.role === 'Student').length
@@ -48,7 +48,7 @@ const loadStats = async () => {
   }
 
   try {
-    const classesResponse = await fetch('http://localhost:5000/api/classes')
+    const classesResponse = await fetch('https://school-management-backend-tfo9.onrender.com/api/classes')
     const classes = await classesResponse.json()
     stats.value.totalClasses = classes.length
   } catch (err) {
@@ -56,7 +56,7 @@ const loadStats = async () => {
   }
 
   try {
-    const subjectsResponse = await fetch('http://localhost:5000/api/subjects')
+    const subjectsResponse = await fetch('https://school-management-backend-tfo9.onrender.com/api/subjects')
     const subjects = await subjectsResponse.json()
     stats.value.totalSubjects = subjects.length
   } catch (err) {
@@ -64,7 +64,7 @@ const loadStats = async () => {
   }
 
   try {
-    const branchesResponse = await fetch('http://localhost:5000/api/branches')
+    const branchesResponse = await fetch('https://school-management-backend-tfo9.onrender.com/api/branches')
     const branches = await branchesResponse.json()
     stats.value.totalBranches = branches.length
   } catch (err) {
@@ -72,7 +72,7 @@ const loadStats = async () => {
   }
 
   try {
-  const leavesResponse = await fetch('http://localhost:5000/api/leaves')
+  const leavesResponse = await fetch('https://school-management-backend-tfo9.onrender.com/api/leaves')
   const leaves = await leavesResponse.json()
   stats.value.pendingLeaves = leaves.filter(l => l.status === 'Pending').length
 } catch (err) {

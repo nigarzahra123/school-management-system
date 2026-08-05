@@ -27,7 +27,7 @@ onMounted(() => {
 
 const loadTeachers = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/users')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/users')
     const users = await response.json()
     teachers.value = users.filter(u => u.role === 'Teacher')
   } catch (err) {
@@ -42,7 +42,7 @@ const addTeacher = async () => {
   }
 
   try {
-    const response = await fetch('http://localhost:5000/api/users', {
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/users', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -80,7 +80,7 @@ const updateTeacher = async () => {
   }
 
   try {
-    const response = await fetch(`http://localhost:5000/api/users/${editingTeacher.value._id}`, {
+    const response = await fetch(`https://school-management-backend-tfo9.onrender.com/api/users/${editingTeacher.value._id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -109,7 +109,7 @@ const deleteTeacher = async (id) => {
   if (!confirm('Are you sure you want to delete this teacher?')) return
 
   try {
-    await fetch(`http://localhost:5000/api/users/${id}`, {
+    await fetch(`https://school-management-backend-tfo9.onrender.com/api/users/${id}`, {
       method: 'DELETE'
     })
     loadTeachers()

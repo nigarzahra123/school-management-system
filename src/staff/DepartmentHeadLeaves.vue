@@ -20,7 +20,7 @@ onMounted(() => {
 
 const loadLeaves = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/leaves')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/leaves')
     leaves.value = await response.json()
   } catch (err) {
     console.log('Could not fetch leaves:', err)

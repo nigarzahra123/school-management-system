@@ -22,7 +22,7 @@ onMounted(() => {
 
 const loadBranches = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/branches')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/branches')
     branches.value = await response.json()
   } catch (err) {
     console.log('Could not fetch branches:', err)
@@ -36,7 +36,7 @@ const addBranch = async () => {
   }
 
   try {
-    const response = await fetch('http://localhost:5000/api/branches', {
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/branches', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: newBranch.value.name })
@@ -68,7 +68,7 @@ const updateBranch = async () => {
   }
 
   try {
-    const response = await fetch(`http://localhost:5000/api/branches/${editingBranch.value._id}`, {
+    const response = await fetch(`https://school-management-backend-tfo9.onrender.com/api/branches/${editingBranch.value._id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: editingBranch.value.name })
@@ -92,7 +92,7 @@ const deleteBranch = async (id) => {
   if (!confirm('Are you sure you want to delete this branch?')) return
 
   try {
-    await fetch(`http://localhost:5000/api/branches/${id}`, {
+    await fetch(`https://school-management-backend-tfo9.onrender.com/api/branches/${id}`, {
       method: 'DELETE'
     })
     loadBranches()

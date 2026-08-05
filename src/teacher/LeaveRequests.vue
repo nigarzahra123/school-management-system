@@ -19,7 +19,7 @@ onMounted(() => {
 
 const loadLeaves = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/leaves')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/leaves')
     const all = await response.json()
     leaves.value = all.filter(l => l.applicantRole === 'Student')
   } catch (err) {
@@ -35,7 +35,7 @@ const getStatusClass = (status) => {
 
 const approveLeave = async (id) => {
   try {
-    await fetch(`http://localhost:5000/api/leaves/${id}`, {
+    await fetch(`https://school-management-backend-tfo9.onrender.com/api/leaves/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status: 'Approved by Teacher' })
@@ -48,7 +48,7 @@ const approveLeave = async (id) => {
 
 const rejectLeave = async (id) => {
   try {
-    await fetch(`http://localhost:5000/api/leaves/${id}`, {
+    await fetch(`https://school-management-backend-tfo9.onrender.com/api/leaves/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status: 'Rejected by Teacher' })

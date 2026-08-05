@@ -22,7 +22,7 @@ onMounted(() => {
 
 const loadSections = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/sections')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/sections')
     sections.value = await response.json()
   } catch (err) {
     console.log('Could not fetch sections:', err)
@@ -36,7 +36,7 @@ const addSection = async () => {
   }
 
   try {
-    const response = await fetch('http://localhost:5000/api/sections', {
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/sections', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: newSection.value.name })
@@ -68,7 +68,7 @@ const updateSection = async () => {
   }
 
   try {
-    const response = await fetch(`http://localhost:5000/api/sections/${editingSection.value._id}`, {
+    const response = await fetch(`https://school-management-backend-tfo9.onrender.com/api/sections/${editingSection.value._id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: editingSection.value.name })
@@ -92,7 +92,7 @@ const deleteSection = async (id) => {
   if (!confirm('Are you sure you want to delete this section?')) return
 
   try {
-    await fetch(`http://localhost:5000/api/sections/${id}`, {
+    await fetch(`https://school-management-backend-tfo9.onrender.com/api/sections/${id}`, {
       method: 'DELETE'
     })
     loadSections()

@@ -21,7 +21,7 @@ onMounted(() => {
 
 const loadBooks = async () => {
   try {
-    const response = await fetch('http://localhost:5000/api/books')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/books')
     books.value = await response.json()
   } catch (err) {
     console.log('Could not fetch books:', err)
@@ -31,7 +31,7 @@ const loadBooks = async () => {
 const loadMyRequests = async () => {
   if (!user.value) return
   try {
-    const response = await fetch('http://localhost:5000/api/bookRequests')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/bookRequests')
     const all = await response.json()
     myRequests.value = all.filter(r => r.studentId === Number(user.value.id))
   } catch (err) {
@@ -63,7 +63,7 @@ const requestBook = async (bookId) => {
   }
 
   try {
-    const response = await fetch('http://localhost:5000/api/bookRequests', {
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/bookRequests', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(request)

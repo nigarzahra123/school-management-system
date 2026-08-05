@@ -12,7 +12,7 @@ onMounted(() => {
 const loadFee = async () => {
   if (!user.value) return
   try {
-    const response = await fetch('http://localhost:5000/api/fees')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/fees')
     const all = await response.json()
     const found = all.find(f => f.studentId === Number(user.value.id))
     myFee.value = found || null

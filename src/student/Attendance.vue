@@ -19,7 +19,7 @@ const loadAttendance = async () => {
   if (!user.value) return
 
   try {
-    const response = await fetch('http://localhost:5000/api/attendance')
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/attendance')
     const allAttendance = await response.json()
     attendanceRecords.value = allAttendance.filter(a => a.studentId === user.value.id)
   } catch (err) {
