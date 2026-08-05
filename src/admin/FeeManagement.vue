@@ -136,9 +136,7 @@ const editFee = (fee) => {
       <template #status="{ row }">
         <span class="status-badge" :class="getStatusClass(row.status)">{{ row.status }}</span>
       </template>
-      <template #actions="{ row }">
-        <button @click="editFee(row)" class="edit-btn">Edit</button>
-      </template>
+      
     </DataTable>
   </div>
 </template>
