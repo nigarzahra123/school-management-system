@@ -4,6 +4,8 @@ import DataTable from '../components/DataTable.vue'
 
 const students = ref([])
 const fees = ref([])
+const classes = ref([])
+const sections = ref([])
 
 const selectedStudentId = ref('')
 const amount = ref('')
@@ -19,6 +21,8 @@ const columns = [
 onMounted(() => {
   loadStudents()
   loadFees()
+  loadClasses()
+  loadSections()
 })
 
 const loadStudents = async () => {
@@ -40,9 +44,35 @@ const loadFees = async () => {
   }
 }
 
+const loadClasses = async () => {
+  try {
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/classes')
+    classes.value = await response.json()
+  } catch (err) {
+    console.log('Could not fetch classes:', err)
+  }
+}
+
+const loadSections = async () => {
+  try {
+    const response = await fetch('https://school-management-backend-tfo9.onrender.com/api/sections')
+    sections.value = await response.json()
+  } catch (err) {
+    console.log('Could not fetch sections:', err)
+  }
+}
+
 const getStudentName = (studentId) => {
   const student = students.value.find(s => s.id === studentId)
   return student ? student.fullName : 'Unknown Student'
+}
+
+const getStudentLabel = (student) => {
+  const cls = classes.value.find(c => c.id === student.classId)
+  const sec = sections.value.find(s => s.id === student.sectionId)
+  const className = cls ? cls.name : 'N/A'
+  const sectionName = sec ? sec.name : 'N/A'
+  return `${student.fullName} — ${className} ${sectionName}`
 }
 
 const getStatusClass = (status) => {
@@ -107,7 +137,7 @@ const editFee = (fee) => {
         <label>Select Student:</label>
         <select v-model="selectedStudentId">
           <option value="" disabled>-- Select Student --</option>
-          <option v-for="s in students" :key="s.id" :value="s.id">{{ s.fullName }}</option>
+          <option v-for="s in students" :key="s.id" :value="s.id">{{ getStudentLabel(s) }}</option>
         </select>
       </div>
       <div class="form-group">
@@ -136,7 +166,7 @@ const editFee = (fee) => {
       <template #status="{ row }">
         <span class="status-badge" :class="getStatusClass(row.status)">{{ row.status }}</span>
       </template>
-      
+
     </DataTable>
   </div>
 </template>
