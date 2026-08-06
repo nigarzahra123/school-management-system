@@ -192,37 +192,39 @@ const deleteResult = async (id) => {
 
       <div v-for="student in reportByStudent" :key="student.studentId" class="student-report">
         <h4>{{ student.studentName }}</h4>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Subject</th>
-              <th>Marks Obtained</th>
-              <th>Total Marks</th>
-              <th>Percentage</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="r in student.subjectRows" :key="r._id">
-              <td>{{ getSubjectName(r.subjectId) }}</td>
-              <td>{{ r.marksObtained }}</td>
-              <td>{{ r.totalMarks }}</td>
-              <td>{{ r.percentage.toFixed(2) }}%</td>
-            </tr>
-          </tbody>
-          <tfoot>
-            <tr>
-              <td><strong>Overall</strong></td>
-              <td><strong>{{ student.totalObtained }}</strong></td>
-              <td><strong>{{ student.totalMax }}</strong></td>
-              <td>
-                <strong>
-                  {{ ((student.totalObtained / student.totalMax) * 100).toFixed(2) }}%
-                  ({{ getGrade((student.totalObtained / student.totalMax) * 100) }})
-                </strong>
-              </td>
-            </tr>
-          </tfoot>
-        </table>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Marks Obtained</th>
+                <th>Total Marks</th>
+                <th>Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="r in student.subjectRows" :key="r._id">
+                <td>{{ getSubjectName(r.subjectId) }}</td>
+                <td>{{ r.marksObtained }}</td>
+                <td>{{ r.totalMarks }}</td>
+                <td>{{ r.percentage.toFixed(2) }}%</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td><strong>Overall</strong></td>
+                <td><strong>{{ student.totalObtained }}</strong></td>
+                <td><strong>{{ student.totalMax }}</strong></td>
+                <td>
+                  <strong>
+                    {{ ((student.totalObtained / student.totalMax) * 100).toFixed(2) }}%
+                    ({{ getGrade((student.totalObtained / student.totalMax) * 100) }})
+                  </strong>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
       </div>
     </div>
 
@@ -342,8 +344,14 @@ const deleteResult = async (id) => {
   color: #333;
 }
 
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .data-table {
   width: 100%;
+  min-width: 500px;
   border-collapse: collapse;
   margin-bottom: 15px;
   background-color: white;
@@ -354,6 +362,7 @@ const deleteResult = async (id) => {
   padding: 12px;
   text-align: left;
   border-bottom: 1px solid #ddd;
+  color: #333;
 }
 
 .data-table th {
@@ -363,6 +372,7 @@ const deleteResult = async (id) => {
 
 .data-table tfoot td {
   background-color: #f5f5f5;
+  color: #333;
 }
 
 .delete-btn {
@@ -383,61 +393,61 @@ const deleteResult = async (id) => {
   .results {
     padding: 16px;
   }
-  
+
   .results h2 {
     font-size: 18px;
   }
-  
+
   .sub-text {
     font-size: 12px;
   }
-  
+
   .filters {
     flex-direction: column;
     gap: 12px;
   }
-  
+
   .form-group {
     min-width: 100%;
   }
-  
+
   .form-group label {
     font-size: 12px;
   }
-  
+
   .form-group select {
     padding: 10px;
     font-size: 14px;
   }
-  
+
   .report-btn {
     padding: 8px 16px;
     font-size: 13px;
     width: 100%;
   }
-  
+
   .report-section {
     padding: 12px;
   }
-  
+
   .report-section h3 {
     font-size: 16px;
   }
-  
+
   .student-report h4 {
     font-size: 14px;
   }
-  
+
   .all-results h3 {
     font-size: 16px;
   }
-  
+
   .data-table th,
   .data-table td {
     padding: 10px;
     font-size: 12px;
   }
-  
+
   .delete-btn {
     padding: 5px 10px;
     font-size: 12px;
@@ -448,15 +458,15 @@ const deleteResult = async (id) => {
   .results {
     padding: 12px;
   }
-  
+
   .results h2 {
     font-size: 16px;
   }
-  
+
   .report-section {
     padding: 10px;
   }
-  
+
   .delete-btn {
     padding: 4px 8px;
     font-size: 11px;
