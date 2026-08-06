@@ -25,10 +25,7 @@ const stats = ref({
   totalStudents: 0,
   totalTeachers: 0,
   totalStaff: 0,
-  totalClasses: 0,
-  totalSubjects: 0,
-  totalBranches: 0,
-  pendingLeaves: 0
+  totalAdmins: 0
 })
 
 onMounted(() => {
@@ -44,41 +41,10 @@ const loadStats = async () => {
     stats.value.totalStudents = users.filter(u => u.role === 'Student').length
     stats.value.totalTeachers = users.filter(u => u.role === 'Teacher').length
     stats.value.totalStaff = users.filter(u => u.role === 'Staff').length
+    stats.value.totalAdmins = users.filter(u => u.role === 'Admin').length
   } catch (err) {
     console.log('Could not fetch users:', err)
   }
-
-  try {
-    const classesResponse = await fetch('https://school-management-backend-tfo9.onrender.com/api/classes')
-    const classes = await classesResponse.json()
-    stats.value.totalClasses = classes.length
-  } catch (err) {
-    console.log('Could not fetch classes:', err)
-  }
-
-  try {
-    const subjectsResponse = await fetch('https://school-management-backend-tfo9.onrender.com/api/subjects')
-    const subjects = await subjectsResponse.json()
-    stats.value.totalSubjects = subjects.length
-  } catch (err) {
-    console.log('Could not fetch subjects:', err)
-  }
-
-  try {
-    const branchesResponse = await fetch('https://school-management-backend-tfo9.onrender.com/api/branches')
-    const branches = await branchesResponse.json()
-    stats.value.totalBranches = branches.length
-  } catch (err) {
-    console.log('Could not fetch branches:', err)
-  }
-
-  try {
-  const leavesResponse = await fetch('https://school-management-backend-tfo9.onrender.com/api/leaves')
-  const leaves = await leavesResponse.json()
-  stats.value.pendingLeaves = leaves.filter(l => l.status === 'Pending').length
-} catch (err) {
-  console.log('Could not fetch leaves:', err)
-}
 }
 
 const handleMenuClick = (page) => {
@@ -103,15 +69,10 @@ const toggleSidebar = () => {
           <h2>Admin Dashboard</h2>
           <p>Welcome back, {{ user?.fullName }}!</p>
           <div class="stats-grid">
-           <div class="stats-grid">
-  <StatCard label="Total Students" :value="stats.totalStudents" />
-  <StatCard label="Total Teachers" :value="stats.totalTeachers" />
-  <StatCard label="Total Staff" :value="stats.totalStaff" />
-  <StatCard label="Total Classes" :value="stats.totalClasses" />
-  <StatCard label="Total Subjects" :value="stats.totalSubjects" />
-  <StatCard label="Total Branches" :value="stats.totalBranches" />
-  <StatCard label="Pending Leaves" :value="stats.pendingLeaves" />
-</div>
+            <StatCard label="Total Students" :value="stats.totalStudents" />
+            <StatCard label="Total Teachers" :value="stats.totalTeachers" />
+            <StatCard label="Total Staff" :value="stats.totalStaff" />
+            <StatCard label="Total Admins" :value="stats.totalAdmins" />
           </div>
         </div>
         <StudentManagement v-else-if="currentPage === 'Student Management'" />
@@ -181,20 +142,11 @@ const toggleSidebar = () => {
   margin-bottom: 8px;
   margin-top: 12px;
 }
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 20px;
   margin-top: 30px;
 }
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
-  margin-top: 30px;
-}
-
-
-
-
 </style>
